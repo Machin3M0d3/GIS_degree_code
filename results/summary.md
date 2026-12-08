@@ -28,7 +28,7 @@ Signed differences are AllTrails minus NPS. Published distance and gain differen
 ## AllTrails input
 
 - CSV filename … alltrails_entry.csv
-- CSV SHA-256 … 1f544bc83ffcc78890b2fcd863227abd7ada1e1969d39f6ea9c1e78ba4c2a461
+- CSV SHA-256 … 86af4bb591b5968dedf3e4bdb071c0ac58142f2c04eb9f625bc5297a035a780b
 
 ## Appalachian Trail sensitivity check
 

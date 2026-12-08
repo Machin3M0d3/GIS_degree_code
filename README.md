@@ -26,7 +26,8 @@ python -m pip install -r requirements.txt
 2. The excel file that accompanies under data as "alltrails_entry.csv"
 
 '''powershell
-py -3.14 .\run_shenandoah.py --output ".\results"
+py -3.14 .\run_shenandoah.py --alltrails ".\data\alltrails_entry.csv" --output ".\results"
+py -3.14 .\analyze_activity.py --results ".\results\per-hike-results.csv" --activities ".\data\alltrails_entry.csv" --output ".\activity-results"
 '''
 
 ### The Results:
@@ -42,6 +43,7 @@ py -3.14 .\run_shenandoah.py --output ".\results"
 
 '''powershell
 py -3.14 .\plot_shenandoah.py --results ".\results\per-hike-results.csv" --output ".\figures"
+py -3.14 .\analyze_activity.py --results ".\results\per-hike-results.csv" --activities ".\data\alltrails_entry.csv" --output ".\activity-figures" --figure   
 '''
 
 ### Figure 1. AllTrails Route Alignment by Reference Network
@@ -62,3 +64,18 @@ Panel B shows the published elevation-gain difference in feet. Both panels subtr
 This figure compares published values for matching route variants. Rounding and
 measurement conventions can contribute to the differences. The analysis did
 not test the effect of GPS contribution volume.
+
+### Figure 3. 
+Activity counts are shown on a logarithmic scale.
+The left panel shows absolute distance differences in miles,
+and the right panel shows absolute elevation-gain differences in feet.
+
+## Check the outputs
+
+| File | Contents |
+| --- | --- |
+| `results/summary.md` | Route-alignment results, published differences and the input CSV fingerprint |
+| `results/per-hike-results.csv` | Per-hike geometry metrics and approved AllTrails–NPS measurement differences |
+| `activity-results/activity-summary.md` | Spearman correlations, one-sided permutation p-values and Holm-adjusted p-values |
+| `activity-results/activity-hike-pairs.csv` | The matched activity counts and absolute differences used in the tests |
+| `activity-results/activity-tests.csv` | Exact test statistics and p-values |

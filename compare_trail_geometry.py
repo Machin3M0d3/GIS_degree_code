@@ -204,7 +204,8 @@ def percentile(values, fraction):
 def published_alltrails(path):
     if not path:
         return {}
-    rows = read_csv(path, ALLTRAILS_FIELDS, ("trail_url",))
+    required = tuple(field for field in ALLTRAILS_FIELDS if field != "review_count")
+    rows = read_csv(path, required, ("trail_url",), ("review_count", "activities_count"))
     result = {}
     for row in rows.values():
         route_id, _ = alltrails_route(row["trail_url"], row["route_name"])
@@ -238,6 +239,7 @@ def review_metrics(row, platform, reference):
         "route_name": platform.get("route_name"), "alltrails_url": platform.get("trail_url"),
         "alltrails_observed_date": platform.get("observed_date"),
         "review_count": platform.get("review_count"),
+        "activities_count": platform.get("activities_count"),
         "nps_route_match": reference.get("match_status", "missing"),
         "nps_hike_url": reference.get("nps_url"), "match_notes": reference.get("match_notes"),
     })
@@ -265,7 +267,7 @@ GEOMETRY_FIELDS = (
     *(f"pct_within_{distance}m" for distance in THRESHOLDS),
 )
 MEASUREMENT_FIELDS = (
-    "alltrails_url", "alltrails_observed_date", "review_count", "nps_route_match",
+    "alltrails_url", "alltrails_observed_date", "review_count", "activities_count", "nps_route_match",
     "nps_hike_url", "match_notes", "alltrails_distance_mi", "nps_distance_mi",
     "distance_difference_mi", "distance_absolute_difference_mi", "alltrails_gain_ft",
     "nps_gain_ft", "gain_difference_ft", "gain_absolute_difference_ft",
