@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Download ArcGIS trail lines and compare reviewed routes using Python 3.10+.
 
 Run with --help for commands. See README.md for the input fields and workflow.
